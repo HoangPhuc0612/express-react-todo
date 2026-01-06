@@ -6,11 +6,13 @@ import cors from "cors";
 import path from "path";
 dotenv.config();
 const app = express();
-const PORT = process.env.PORT || 5001;
+const PORT = process.env.PORT || 8000;
 const __dirname = path.resolve();
 app.use(express.json());
 
-app.use(cors());
+if (process.env.NODE_ENV !== "production") {
+  app.use(cors());
+}
 
 app.use("/api/tasks", taskRouter);
 if (process.env.NODE_ENV === "production") {
